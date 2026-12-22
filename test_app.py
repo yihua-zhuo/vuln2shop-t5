@@ -65,6 +65,12 @@ class ShopTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn('搜索关键词：咖啡', response.text)
 
+    def test_search_escapes_query_markup(self):
+        response = self.client.get('/', query_string={'q': '<script>alert(1)</script>'})
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('&lt;script&gt;alert(1)&lt;/script&gt;', response.text)
+        self.assertNotIn('<script>alert(1)</script>', response.text)
+
     def test_owner_reads_order(self):
         self.account('alice')
         self.post('/cart', {'product_id': '1', 'quantity': '2'})
