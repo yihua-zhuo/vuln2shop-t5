@@ -27,3 +27,5 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn('点阵笔记本', response.text)
         self.assertNotIn('复古相机', response.text)
+
+# edited by a reviewer
